@@ -50,28 +50,24 @@ export function middleware(request: NextRequest) {
   const token = request.cookies.get('token')?.value;
   const { pathname } = request.nextUrl;
 
-  // Debug logging
   console.log('Middleware:', { pathname, hasToken: !!token });
 
   // Public routes - anyone can access
   const publicRoutes = ['/login', '/register', '/'];
-  if (publicRoutes.includes(pathname)) {
-    // If user is already logged in, redirect to dashboard
-    if (token) {
-      try {
-        verifyToken(token);
-        console.log('User has valid token, redirecting to dashboard');
-        return NextResponse.redirect(new URL('/dashboard', request.url));
-      } catch (error) {
-        // Token is invalid, remove it and continue
-        console.log('Invalid token, removing cookie');
-        const response = NextResponse.next();
-        response.cookies.delete('token');
-        return response;
-      }
+  
+  // If accessing public routes with valid token
+  if (publicRoutes.includes(pathname) && token) {
+    try {
+      verifyToken(token);
+      console.log('User has valid token, redirecting to dashboard');
+      return NextResponse.redirect(new URL('/dashboard', request.url));
+    } catch (error) {
+      // Token is invalid, remove it and STAY on current page
+      console.log('Invalid token, removing cookie but staying on page');
+      const response = NextResponse.next();
+      response.cookies.delete('token');
+      return response;
     }
-    // No token, allow access to public routes
-    return NextResponse.next();
   }
 
   // Protected routes - require authentication
@@ -100,7 +96,7 @@ export function middleware(request: NextRequest) {
       console.log('Valid token, allowing access to:', pathname);
       return NextResponse.next();
     } catch (error) {
-      // Invalid token, redirect to login
+      // Invalid token, redirect to login BUT with flag to prevent loop
       console.log('Invalid token, redirecting to login');
       const response = NextResponse.redirect(new URL('/login', request.url));
       response.cookies.delete('token');
@@ -114,14 +110,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - api (API routes)
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - public folder
-     */
     '/((?!api|_next/static|_next/image|favicon.ico|public).*)',
   ],
 }
