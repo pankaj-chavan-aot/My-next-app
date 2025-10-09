@@ -237,7 +237,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Product } from '../../../types';
+import { Product } from 'types';
 import styles from './dashboard.module.css';
 
 interface UserState {
