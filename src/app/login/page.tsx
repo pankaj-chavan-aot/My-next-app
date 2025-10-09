@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import styles from './login.module.css';
 
@@ -12,6 +12,14 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    // Check if user is already logged in
+    const userData = localStorage.getItem('user');
+    if (userData) {
+      router.push('/dashboard');
+    }
+  }, [router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,9 +41,18 @@ export default function LoginPage() {
         throw new Error(data.error || 'Login failed');
       }
 
+      // Store user data in localStorage
       localStorage.setItem('user', JSON.stringify(data.user));
-      router.push(data.user.role === 'admin' ? '/admin' : '/dashboard');
+      
+      // Use window.location for redirect to avoid client-side routing issues
+      if (data.user.role === 'admin') {
+        window.location.href = '/admin';
+      } else {
+        window.location.href = '/dashboard';
+      }
+      
     } catch (err) {
+      console.error('Login error:', err);
       setError(err instanceof Error ? err.message : 'Login failed');
     } finally {
       setLoading(false);
@@ -73,7 +90,7 @@ export default function LoginPage() {
           </button>
         </form>
         <p className={styles.registerLink}>
-          Don't have an account? <a href="/register">Register here</a>
+          Don&apos;t have an account? <a href="/register">Register here</a>
         </p>
       </div>
     </div>
