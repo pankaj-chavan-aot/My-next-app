@@ -1,4 +1,4 @@
-.navbar {
+/* .navbar {
   background-color: #2c3e50;
   color: white;
   padding: 1rem 0;
@@ -66,4 +66,222 @@
 .logoutBtn:hover {
   background-color: #e74c3c;
   transform: translateY(-1px);
+}
+ */ 
+
+/* --------------------------------------- */
+.navbar {
+  background-color: #2c3e50;
+  color: white;
+  padding: 1rem 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.logo {
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  text-align: center;
+}
+
+.logo:hover {
+  color: #007bff;
+}
+
+.navLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.navLink {
+  color: white;
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  text-align: center;
+  width: 100%;
+  max-width: 200px;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.navLink:hover {
+  background-color: rgba(255,255,255,0.1);
+  transform: translateY(-1px);
+}
+
+.userSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.welcomeText {
+  color: #ecf0f1;
+  font-weight: 500;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.logoutBtn {
+  background: transparent;
+  border: 2px solid #e74c3c;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  width: 100%;
+  max-width: 200px;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.logoutBtn:hover {
+  background-color: #e74c3c;
+  transform: translateY(-1px);
+}
+
+/* Mobile Menu Toggle (जर लागले तर) */
+.menuToggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+/* Tablet Styles (768px and up) */
+@media (min-width: 768px) {
+  .navContent {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 2rem;
+  }
+
+  .navLinks {
+    flex-direction: row;
+    width: auto;
+    gap: 1.5rem;
+  }
+
+  .navLink {
+    width: auto;
+    max-width: none;
+    padding: 0.5rem 1rem;
+  }
+
+  .userSection {
+    flex-direction: row;
+    width: auto;
+    gap: 1rem;
+  }
+
+  .logoutBtn {
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Desktop Styles (1024px and up) */
+@media (min-width: 1024px) {
+  .navContent {
+    padding: 0 3rem;
+  }
+
+  .navLinks {
+    gap: 2rem;
+  }
+
+  .userSection {
+    gap: 1.5rem;
+  }
+}
+
+/* Large Desktop Styles (1440px and up) */
+@media (min-width: 1440px) {
+  .navContent {
+    padding: 0 4rem;
+  }
+}
+
+/* Mobile Menu Animation (जर toggle menu वापरत असाल तर) */
+@media (max-width: 767px) {
+  .navLinks.mobileHidden {
+    display: none;
+  }
+
+  .navLinks.mobileVisible {
+    display: flex;
+  }
+
+  .menuToggle {
+    display: block;
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) {
+  .navLink:hover,
+  .logoutBtn:hover {
+    transform: none;
+  }
+
+  .navLink:active,
+  .logoutBtn:active {
+    transform: scale(0.98);
+  }
+}
+
+/* High contrast support */
+@media (prefers-contrast: high) {
+  .navbar {
+    background-color: #000;
+    border-bottom: 2px solid #fff;
+  }
+
+  .navLink {
+    border: 1px solid #fff;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .navLink,
+  .logoutBtn,
+  .logo {
+    transition: none;
+  }
+
+  .navLink:hover,
+  .logoutBtn:hover {
+    transform: none;
+  }
 }
